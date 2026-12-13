@@ -1,1 +1,59 @@
-This is scratchpad123
+
+
+Usual Recon Commands by Threat Actor
+
+"cmd.exe" /c dir /A"
+"cmd.exe" /c dir C:"
+"cmd.exe" /c dir c:Windows"
+"cmd.exe" /c dir"
+"cmd.exe" /c id"
+"findstr /B /C:"Domain"
+"findstr /B /C:"OS Name" /C:"OS Version" /C:"Domain" "
+"findstr /C:"Workstation domain"
+"findstr /i "DOMAIN SERVER"
+"findstr /si password /si pwd /si connectionString /si credential *.xml *.conf *.config *.txt *.ps1 "
+"ipconfig"
+"net config workstation "
+"net view /user"
+"nltest /dsgetdc: /force"
+"nltest"
+"systeminfo"
+"whoami /groups"
+"whoami /priv"
+"whoami groups"
+"whoami"
+
+
+
+
+
+Tunnelling services used by Attackers
+
+Pinggy is a free tunnelling service similar to ngrok, domain blocked in OpenDN
+ngrok
+
+
+
+ disposable-mail 
+-guerrillamail
+-sharklasers
+
+
+
+
+cmd.exe /c whoami&cd|findstr .>C:\Windows\TEMP\c44d18
+
+C:\Windows\System32\inetsrv is the working directory of w3wp.exe — the IIS worker process binary lives there. The cd portion of the whoami&cd command captured this, and it's the only output written to the file (29 bytes = c:\windows\system32\inetsrv + CRLF).
+
+Why only cd output and not whoami: The command was:
+cmd.exe /c whoami&cd|findstr .>C:\Windows\TEMP\c44d18
+In cmd.exe, | has higher precedence than &, so this parses as:
+- whoami → stdout (NemesIIS X-R header, not the file)
+- cd | findstr . > C:\Windows\TEMP\c44d18 → file
+
+The attacker read whoami output directly through the NemesIIS response channel. The file only captured the working directory.
+
+
+
+
+
